@@ -30,46 +30,6 @@ services:
     networks:
       - telemetry-network
 
-  # Optional: Prometheus for metrics (if needed)
-  prometheus:
-    image: prom/prometheus:v2.47.0
-    container_name: prometheus-telemetry
-    restart: unless-stopped
-    ports:
-      - "9090:9090"
-    volumes:
-      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
-    command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--web.console.libraries=/etc/prometheus/console_libraries'
-      - '--web.console.templates=/etc/prometheus/consoles'
-      - '--web.enable-lifecycle'
-    networks:
-      - telemetry-network
-    profiles:
-      - metrics
-
-  # Optional: Grafana for visualization (if needed)
-  grafana:
-    image: grafana/grafana:10.1.0
-    container_name: grafana-telemetry
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
-    volumes:
-      - grafana-storage:/var/lib/grafana
-      - ./config/grafana/provisioning:/etc/grafana/provisioning
-    networks:
-      - telemetry-network
-    profiles:
-      - metrics
-
 networks:
   telemetry-network:
     driver: bridge
-
-volumes:
-  grafana-storage:

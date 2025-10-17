@@ -1,0 +1,18 @@
+{
+  "default_strategy": {
+    "type": "probabilistic",
+    "param": 1.0
+  },
+  "per_service_strategies": [
+    {
+      "service": "ecommerce-app",
+      "type": "probabilistic",
+      "param": 1.0
+    },
+    {
+      "service": "microservices-demo",
+      "type": "probabilistic", 
+      "param": 1.0
+    }
+  ]
+}

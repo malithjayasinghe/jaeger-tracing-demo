@@ -24,7 +24,7 @@ flask==3.0.0
 requests==2.31.0
 
 # Database for examples
-sqlite3  # Built into Python
+# sqlite3 is built into Python - no need to install
 
 # Data generation and utilities
 faker==19.6.2
