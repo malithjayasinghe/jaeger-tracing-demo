@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # Jaeger All-in-One with OTLP receiver
+  jaeger:
+    image: jaegertracing/all-in-one:1.50
+    container_name: jaeger-telemetry
+    restart: unless-stopped
+    ports:
+      # Jaeger UI
+      - "16686:16686"
+      # OTLP HTTP receiver
+      - "4318:4318"
+      # OTLP gRPC receiver  
+      - "4317:4317"
+      # Jaeger native ports
+      - "14268:14268"
+      - "14250:14250"
+    environment:
+      # Enable OTLP receiver
+      - COLLECTOR_OTLP_ENABLED=true
+      # Storage configuration
+      - SPAN_STORAGE_TYPE=memory
+      # UI configuration
+      - QUERY_BASE_PATH=/
+      # Sampling configuration
+      - SAMPLING_STRATEGIES_FILE=/etc/jaeger/sampling_strategies.json
+    volumes:
+      - ./config/sampling_strategies.json:/etc/jaeger/sampling_strategies.json
+    networks:
+      - telemetry-network
+
+  # Optional: Prometheus for metrics (if needed)
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: prometheus-telemetry
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    networks:
+      - telemetry-network
+    profiles:
+      - metrics
+
+  # Optional: Grafana for visualization (if needed)
+  grafana:
+    image: grafana/grafana:10.1.0
+    container_name: grafana-telemetry
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning
+    networks:
+      - telemetry-network
+    profiles:
+      - metrics
+
+networks:
+  telemetry-network:
+    driver: bridge
+
+volumes:
+  grafana-storage:

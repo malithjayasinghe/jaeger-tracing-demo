@@ -1,0 +1,38 @@
+# Jaeger Telemetry Project Requirements
+# OpenTelemetry and Jaeger dependencies
+
+# Core OpenTelemetry packages
+opentelemetry-api==1.21.0
+opentelemetry-sdk==1.21.0
+opentelemetry-instrumentation==0.42b0
+
+# OTLP Exporters for Jaeger
+opentelemetry-exporter-otlp-proto-http==1.21.0
+opentelemetry-exporter-otlp-proto-grpc==1.21.0
+
+# Semantic conventions
+opentelemetry-semantic-conventions==0.42b0
+
+# Auto-instrumentation packages
+opentelemetry-instrumentation-requests==0.42b0
+opentelemetry-instrumentation-flask==0.42b0
+opentelemetry-instrumentation-psycopg2==0.42b0
+opentelemetry-instrumentation-sqlalchemy==0.42b0
+
+# Web framework for examples
+flask==3.0.0
+requests==2.31.0
+
+# Database for examples
+sqlite3  # Built into Python
+
+# Data generation and utilities
+faker==19.6.2
+pydantic==2.4.2
+
+# Development and testing
+pytest==7.4.2
+pytest-cov==4.1.0
+
+# Optional: Metrics and additional telemetry
+opentelemetry-exporter-prometheus==1.12.0rc1
